@@ -4,22 +4,29 @@ import { openCustomerScreen, openMerchantScreen, openTeamScreen } from "./sale";
 
 const capture = (page: Page, name: string) =>
   page.locator("iframe").screenshot({ path: `../capturas/${name}.png`, animations: "disabled" });
+const suffix = String(Date.now()).slice(-3);
 
 test("capturas de las pantallas para el README", async ({ page }) => {
-  const settings = await openMerchantScreen(page, "propina");
-  await settings.getByLabel("Porcentajes que ofreces").fill("10, 15, 20");
-  await settings.getByRole("button", { name: "Guardar" }).click();
-  await expect(settings.getByText("Guardado.")).toBeVisible();
+  const booth = await openTeamScreen(page, "estacionamiento");
+  for (const number of [`0${suffix}41`, `0${suffix}42`, `0${suffix}43`]) {
+    await booth.getByLabel("Número del boleto que entra").fill(number);
+    await booth.getByRole("button", { name: "Registrar entrada" }).click();
+    await expect(booth.getByText(`Boleto ${number} entró a las`)).toBeVisible();
+  }
+  await capture(page, "equipo");
+
+  const settings = await openMerchantScreen(page, "estacionamiento");
+  await settings.getByLabel("Número", { exact: true }).fill(`P${suffix}`);
+  await settings.getByLabel("Cuota al mes, en pesos").fill("1200");
+  await settings.getByRole("button", { name: "Dar de alta" }).click();
+  await expect(settings.getByText(`P${suffix} · $1,200.00 al mes`)).toBeVisible();
+  await page.reload();
+  await expect(page.frameLocator("iframe").getByText("Carros dentro")).toBeVisible();
   await capture(page, "comercio");
 
-  const bill = await openCustomerScreen(page, "propina");
-  await bill.getByLabel("Total de la cuenta").fill("350");
-  await bill.getByText("15%").click();
-  await expect(bill.getByRole("button", { name: "Seguir con $402.50" })).toBeVisible();
+  const driver = await openCustomerScreen(page, "estacionamiento");
+  await driver.getByLabel("Número de tu boleto").fill(`0${suffix}41`);
+  await driver.getByRole("button", { name: "Ver cuánto debo" }).click();
+  await expect(driver.getByRole("button", { name: /^Pagar / })).toBeVisible();
   await capture(page, "cliente");
-
-  const team = await openTeamScreen(page, "propina");
-  await team.getByLabel("Total de la cuenta").fill("520");
-  await expect(team.getByRole("button", { name: "Seguir con $520.00" })).toBeVisible();
-  await capture(page, "equipo");
 });
