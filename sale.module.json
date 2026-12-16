@@ -5,7 +5,7 @@
   "name": "Estacionamiento",
   "description": "Cobra boletos por hora y pensiones con CoDi o en efectivo, sin fila a la salida.",
   "icon": "/icon.png",
-  "website": "https://github.com/Cantuuuu/sale-estacionamiento",
+  "website": "https://github.com/crucerlabs/sale-estacionamiento",
   "keywords": ["estacionamiento", "boleto", "pensión", "parking", "caseta", "tarifa por hora"],
   "business_types": ["services"],
   "screens": { "customer": "/", "team": "/team", "merchant": "/settings" },
