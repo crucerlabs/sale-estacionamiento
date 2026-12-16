@@ -1,0 +1,39 @@
+/* Lo propio del estacionamiento; lo demás viene de ui/sale.css. */
+.ok {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paid) 12%, #fff);
+  color: var(--paid);
+  font-weight: 600;
+}
+.big {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.list li:last-child {
+  border-bottom: 0;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.kpis .card p:last-child {
+  font-size: 22px;
+  font-weight: 700;
+}

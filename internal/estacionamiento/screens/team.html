@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caseta</title>
+    <link rel="stylesheet" href="ui/sale.css" />
+    <link rel="stylesheet" href="parking.css" />
+    <script type="module" src="team.js"></script>
+  </head>
+  <body data-sale-origin="{{.SaleOrigin}}">
+    <fieldset>
+      <legend>Caseta</legend>
+      <div class="choices" id="tabs">
+        <label><input type="radio" name="tab" value="entry" checked />Entrada</label>
+        <label><input type="radio" name="tab" value="exit" />Salida</label>
+        <label><input type="radio" name="tab" value="inside" />Dentro</label>
+        <label><input type="radio" name="tab" value="pension" />Pensión</label>
+      </div>
+    </fieldset>
+
+    <form id="entry" data-tab="entry">
+      <label>
+        Número del boleto que entra
+        <input name="number" autocomplete="off" autocapitalize="characters" maxlength="20" required autofocus />
+      </label>
+      <p class="muted">Escríbelo o léelo con el lector de códigos.</p>
+      <button class="primary">Registrar entrada</button>
+      <p id="entered" class="ok" role="status" hidden></p>
+    </form>
+
+    <form id="exit" data-tab="exit" hidden>
+      <label>
+        Número del boleto que sale
+        <input name="number" autocomplete="off" autocapitalize="characters" maxlength="20" required />
+      </label>
+      <button>Buscar</button>
+      <section id="exit-result" class="card stack" aria-live="polite" hidden>
+        <p id="exit-detail"></p>
+        <p id="exit-status"></p>
+        <div class="actions">
+          <button id="charge" class="primary" type="button" hidden></button>
+          <button id="let-out" class="primary" type="button" hidden>Registrar salida</button>
+        </div>
+      </section>
+      <p id="exited" class="ok" role="status" hidden></p>
+    </form>
+
+    <section id="inside" data-tab="inside" class="stack" hidden>
+      <p class="muted">Los que entraron por esta caseta. Si alguien perdió su boleto, búscalo por la hora en que entró; si entró por otra caseta, se cobra allá.</p>
+      <p id="inside-count"></p>
+      <ul id="inside-list" class="list columns"></ul>
+      <button id="refresh" type="button">Actualizar</button>
+    </section>
+
+    <form id="pension" data-tab="pension" hidden>
+      <label>
+        Número de la pensión
+        <input name="number" autocomplete="off" autocapitalize="characters" maxlength="20" required />
+      </label>
+      <button>Buscar</button>
+      <section id="pension-result" class="card stack" aria-live="polite" hidden>
+        <p id="pension-detail"></p>
+        <button id="charge-month" class="primary" type="button"></button>
+      </section>
+    </form>
+
+    <p id="problem" class="problem" role="alert" hidden></p>
+  </body>
+</html>

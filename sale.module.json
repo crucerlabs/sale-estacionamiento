@@ -1,18 +1,20 @@
 {
   "$schema": "./kit/contract/schemas/manifest.schema.json",
   "contract": "1",
-  "id": "propina",
-  "name": "Propina",
-  "description": "Tus clientes eligen cuánta propina dejar antes de pagar su cuenta.",
+  "id": "estacionamiento",
+  "name": "Estacionamiento",
+  "description": "Cobra boletos por hora y pensiones con CoDi o en efectivo, sin fila a la salida.",
   "icon": "/icon.png",
-  "website": "https://github.com/sale-mx/sale-modulo",
-  "keywords": ["propina", "propinas", "meseros", "servicio", "cuenta"],
-  "business_types": ["restaurants", "beauty", "services"],
+  "website": "https://github.com/Cantuuuu/sale-estacionamiento",
+  "keywords": ["estacionamiento", "boleto", "pensión", "parking", "caseta", "tarifa por hora"],
+  "business_types": ["services"],
   "screens": { "customer": "/", "team": "/team", "merchant": "/settings" },
   "events": { "path": "/events" },
   "stores": [
-    "Los porcentajes que ofrece cada comercio",
-    "Cuenta y propina de cada pago, sin datos de quien pagó"
+    "La tarifa de cada estacionamiento",
+    "Número de boleto, hora de entrada y salida, y la caseta; sin placas",
+    "Número de pensión, cuota y fecha pagada; sin nombres",
+    "Monto y caseta de cada cobro, sin datos de quien pagó"
   ],
   "external_services": []
 }

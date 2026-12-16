@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ajustes del estacionamiento</title>
+    <link rel="stylesheet" href="ui/sale.css" />
+    <link rel="stylesheet" href="parking.css" />
+    <script type="module" src="settings.js"></script>
+  </head>
+  <body class="merchant full" data-sale-origin="{{.SaleOrigin}}">
+    <section class="stack" aria-labelledby="today-title">
+      <h2 id="today-title">Hoy</h2>
+      <div class="kpis">
+        <div class="card"><p class="muted">Entradas</p><p id="entries">…</p></div>
+        <div class="card"><p class="muted">Salidas</p><p id="exits">…</p></div>
+        <div class="card"><p class="muted">Carros dentro</p><p id="inside-count">…</p></div>
+        <div class="card"><p class="muted">Cobrado con SALE</p><p id="codi">…</p></div>
+        <div class="card"><p class="muted">Cobrado fuera de SALE</p><p id="outside">…</p></div>
+        <div class="card"><p class="muted">De pensiones</p><p id="pensions-total">…</p></div>
+      </div>
+      <p id="repeated" class="problem" hidden></p>
+      <p class="muted">Lo cobrado fuera de SALE es lo que tu equipo marcó así, como el efectivo; SALE no lo comprueba.</p>
+      <ul id="booths" class="list"></ul>
+      <button id="reload" type="button">Actualizar</button>
+    </section>
+
+    <section class="stack" aria-labelledby="inside-title">
+      <h2 id="inside-title">Dentro ahora</h2>
+      <p class="muted">Si un carro se fue sin que la caseta registrara su salida, ciérralo aquí para volver a usar su boleto.</p>
+      <ul id="inside-list" class="list columns"></ul>
+    </section>
+
+    <form id="tariff" hidden>
+      <h2>Tarifa</h2>
+      <p id="test-amount" class="muted" hidden></p>
+      <div class="columns">
+        <label>Primera hora, en pesos <input name="first_hour" type="number" inputmode="decimal" min="0" max="10000" step="0.01" required /></label>
+        <label>Minutos de cada fracción <input name="fraction_minutes" type="number" inputmode="numeric" min="1" max="60" step="1" required /></label>
+        <label>Precio de cada fracción, en pesos <input name="fraction" type="number" inputmode="decimal" min="0" max="10000" step="0.01" required /></label>
+        <label>Minutos de tolerancia <input name="grace_minutes" type="number" inputmode="numeric" min="0" max="60" step="1" required /></label>
+        <label>Máximo por día, en pesos (0 es sin máximo) <input name="daily_cap" type="number" inputmode="decimal" min="0" max="10000" step="0.01" required /></label>
+        <label>Boleto perdido, en pesos <input name="lost_ticket" type="number" inputmode="decimal" min="0" max="10000" step="0.01" required /></label>
+        <label>Minutos para salir después de pagar <input name="exit_minutes" type="number" inputmode="numeric" min="1" max="60" step="1" required /></label>
+      </div>
+      <p class="muted">Tus clientes ven esta tarifa antes de pagar.</p>
+      <button class="primary">Guardar tarifa</button>
+      <p id="saved" class="ok" role="status" hidden>Tarifa guardada.</p>
+    </form>
+
+    <section class="stack" aria-labelledby="pensions-title">
+      <h2 id="pensions-title">Pensiones</h2>
+      <p class="muted">Cada pensión se reconoce solo por su número: no escribas nombres ni placas.</p>
+      <form id="add-pension">
+        <label>Número <input name="number" autocomplete="off" maxlength="20" required /></label>
+        <label>Cuota al mes, en pesos <input name="monthly" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" required /></label>
+        <button>Dar de alta</button>
+      </form>
+      <ul id="pensions" class="list columns"></ul>
+    </section>
+
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <button id="retry" type="button" hidden>Intentar otra vez</button>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Estacionamiento</title>
+    <link rel="stylesheet" href="ui/sale.css" />
+    <link rel="stylesheet" href="parking.css" />
+    <script type="module" src="customer.js"></script>
+  </head>
+  <body data-sale-origin="{{.SaleOrigin}}">
+    <h1>¿Qué vas a pagar?</h1>
+    <form id="find">
+      <fieldset>
+        <legend>Pago</legend>
+        <div class="choices">
+          <label><input type="radio" name="kind" value="ticket" checked />Boleto</label>
+          <label><input type="radio" name="kind" value="pension" />Pensión</label>
+        </div>
+      </fieldset>
+      <label>
+        <span id="number-label">Número de tu boleto</span>
+        <input name="number" autocomplete="off" autocapitalize="characters" maxlength="20" required />
+      </label>
+      <button>Ver cuánto debo</button>
+    </form>
+    <section id="result" class="card stack" aria-live="polite" hidden>
+      <p id="detail"></p>
+      <p id="total" class="big"></p>
+      <p id="settled" class="ok" hidden></p>
+      <button id="pay" class="primary" type="button" hidden></button>
+    </section>
+    <p id="problem" class="problem" role="alert" hidden></p>
+    <section class="card stack" aria-labelledby="tariff-title">
+      <h2 id="tariff-title">Tarifa</h2>
+      <ul>
+        {{with .Tariff}}
+        <li>Primera hora: {{pesos .FirstHourCents}}</li>
+        <li>Cada {{.FractionMinutes}} min más: {{pesos .FractionCents}}</li>
+        {{if .GraceMinutes}}<li>Tolerancia: {{.GraceMinutes}} min sin costo</li>{{end}}
+        {{if .DailyCapCents}}<li>Máximo por día: {{pesos .DailyCapCents}}</li>{{end}}
+        <li>Boleto perdido: {{pesos .LostTicketCents}} más el tiempo</li>
+        <li>Después de pagar tienes {{.ExitMinutes}} min para salir</li>
+        {{end}}
+      </ul>
+    </section>
+  </body>
+</html>
